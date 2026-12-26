@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f6f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f0f3f1;
+  --ink: #0f2422;
+  --ink-secondary: #425956;
+  --ink-muted: #6c807d;
+  --border-hairline: #e2e8e5;
+  --border-strong: #cdd7d3;
+
+  --clinical-50: #eff8f6;
+  --clinical-100: #d7efe9;
+  --clinical-200: #b1dfd5;
+  --clinical-600: #0f766e;
+  --clinical-700: #0f5c56;
+  --clinical-800: #0d4743;
+  --clinical-900: #0a3330;
+
+  --alert-bg: #fef2f2;
+  --alert-border: #fecaca;
+  --alert-accent: #dc2626;
+  --alert-ink: #991b1b;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+
+  --color-clinical-50: var(--clinical-50);
+  --color-clinical-100: var(--clinical-100);
+  --color-clinical-200: var(--clinical-200);
+  --color-clinical-600: var(--clinical-600);
+  --color-clinical-700: var(--clinical-700);
+  --color-clinical-800: var(--clinical-800);
+  --color-clinical-900: var(--clinical-900);
+
+  --color-alert-bg: var(--alert-bg);
+  --color-alert-border: var(--alert-border);
+  --color-alert-accent: var(--alert-accent);
+  --color-alert-ink: var(--alert-ink);
+
+  --font-sans: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif-editorial), Georgia, serif;
+  --font-mono: var(--font-mono-clinical), ui-monospace, monospace;
+  --font-arabic: var(--font-arabic-ui), "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(at 10% 0%, rgba(15, 118, 110, 0.065) 0px, transparent 50%),
+    radial-gradient(at 90% 6%, rgba(13, 71, 67, 0.05) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(15, 118, 110, 0.03) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Subtle refined scrollbars for transcript & Ask AI panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 92, 86, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 92, 86, 0.32);
+}
+
+@keyframes gentle-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-pulse-ring-delayed {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.4;
+  }
+  75% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-pulse-ring {
+  animation: gentle-pulse-ring 2.6s cubic-bezier(0.21, 0.61, 0.35, 1) infinite;
+}
+
+.animate-pulse-ring-delayed {
+  animation: gentle-pulse-ring-delayed 2.6s cubic-bezier(0.21, 0.61, 0.35, 1)
+    0.85s infinite;
+}
+
+.animate-wave-bar {
+  animation: wave-bar 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Optical typography boost for Arabic Mode: Arabic script naturally renders smaller
+   than Latin at identical px sizes, so bump small/body text gently (+1.5px to +2px)
+   and remove letter-spacing on Arabic headings for crisp cursive clarity. */
+.arabic-mode .text-\[10px\]:not([dir="ltr"]) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.arabic-mode .text-\[11px\]:not([dir="ltr"]) {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.arabic-mode .text-xs:not([dir="ltr"]) {
+  font-size: 0.875rem; /* 14px (up from 12px) */
+  line-height: 1.65;
+}
+
+.arabic-mode .text-sm:not([dir="ltr"]) {
+  font-size: 0.975rem; /* ~15.6px (up from 14px) */
+  line-height: 1.72;
+}
+
+.arabic-mode .text-base:not([dir="ltr"]) {
+  font-size: 1.075rem; /* ~17.2px (up from 16px) */
+  line-height: 1.75;
+}
+
+.arabic-mode .tracking-wider:not([dir="ltr"]),
+.arabic-mode .tracking-wide:not([dir="ltr"]),
+.arabic-mode .tracking-tight:not([dir="ltr"]) {
+  letter-spacing: 0;
+}
