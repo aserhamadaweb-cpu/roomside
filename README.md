@@ -3,6 +3,9 @@
 > **Live Production App:** [https://roomside.vercel.app](https://roomside.vercel.app)  
 > **Powered by ASER HAMADA**
 
+> [!IMPORTANT]
+> **Timeline & Originality Note:** **Roomside** (the full web application, AI clinical pipeline, PostgreSQL architecture, and Node.js migration script) was built entirely from scratch in **December 2026** (after the November 1 cutoff). The **47,309 patients and 92,430 visits** represent 12 years of a real clinic's legacy Microsoft Word documents that I migrated into Roomside using a custom parser built during this hackathon.
+
 **Roomside** is a closed-access, multi-doctor **Ambient Clinical Decision-Support Copilot & Electronic Medical Record (EMR)** platform built for modern clinics in Egypt. It listens to live Egyptian Arabic doctor–patient consultations (or clinical chat), separates Doctor vs. Patient voices, produces evidence-backed differential diagnoses and Egyptian-pharmacy management plans in **~3–5 seconds**, and helps doctors fill a complete **3-page clinic sheet with 46 structured laboratory fields** — while keeping the AI strictly **read-only** on patient records.
 
 ---
