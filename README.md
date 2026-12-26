@@ -1,6 +1,7 @@
 # Roomside — Ambient Clinical Decision-Support Copilot & Clinic EMR
 
 > **Live Production App:** [https://roomside.vercel.app](https://roomside.vercel.app)  
+> **Judge Demo Login:** Username `genhacks` · Password `genhacks` *(multi-device enabled · 5 pre-seeded English patients)*  
 > **Powered by ASER HAMADA**
 
 > [!IMPORTANT]
