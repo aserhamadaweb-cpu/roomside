@@ -77,8 +77,7 @@ export function DoctorAuthGate({
   const [profileError, setProfileError] = useState<string | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitCredentials = async (u: string, p: string) => {
     setLoginError(null);
     setSubmitting(true);
     try {
@@ -86,8 +85,8 @@ export function DoctorAuthGate({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          username: username.trim().toLowerCase(),
-          password,
+          username: u.trim().toLowerCase(),
+          password: p,
         }),
       });
       const data = await res.json();
@@ -105,6 +104,17 @@ export function DoctorAuthGate({
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitCredentials(username, password);
+  };
+
+  const handleJudgeDemoLogin = async () => {
+    setUsername("genhacks");
+    setPassword("genhacks");
+    await submitCredentials("genhacks", "genhacks");
   };
 
   const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -228,6 +238,52 @@ export function DoctorAuthGate({
               )}
               {isAr ? "دخول العيادة" : "Sign In to Clinic"}
             </button>
+
+            {/* Clear Demo Access Box for GenHacks Judges */}
+            <div
+              dir="ltr"
+              className="rounded-2xl border-2 border-emerald-300/80 bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white p-4 shadow-xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                  For GenHacks Judges
+                </span>
+                <span className="text-[11px] font-semibold text-emerald-900">
+                  5 English Demo Patients
+                </span>
+              </div>
+              <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5">
+                  <span className="block text-[10px] font-semibold text-ink-muted uppercase">
+                    Username
+                  </span>
+                  <span className="font-mono text-sm font-bold text-clinical-900">
+                    genhacks
+                  </span>
+                </div>
+                <div className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5">
+                  <span className="block text-[10px] font-semibold text-ink-muted uppercase">
+                    Password
+                  </span>
+                  <span className="font-mono text-sm font-bold text-clinical-900">
+                    genhacks
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleJudgeDemoLogin}
+                className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 disabled:opacity-50"
+              >
+                {submitting ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Stethoscope className="h-3.5 w-3.5" />
+                )}
+                1-Click Sign In as GenHacks Judge
+              </button>
+            </div>
 
             <div className="flex items-center justify-center gap-1.5 rounded-xl border border-clinical-200/70 bg-clinical-50/50 px-3 py-2 text-[11px] text-clinical-800">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-clinical-700" />
