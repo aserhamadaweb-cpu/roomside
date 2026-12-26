@@ -37,11 +37,12 @@ export async function POST(request: Request) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
   const res = NextResponse.json({ authenticated: false });
   res.cookies.set(ADMIN_SESSION_COOKIE, "", {
     httpOnly: true,
     sameSite: "lax",
+    secure: isHttpsRequest(request),
     path: "/",
     maxAge: 0,
   });
